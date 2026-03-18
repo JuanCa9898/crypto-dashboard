@@ -118,3 +118,8 @@ body {
 .refresh:not(:disabled):active {
   transform: translateY(.125rem);
 }
+
+.sort {
+  padding: 8px;
+  margin-bottom: 10px;
+}

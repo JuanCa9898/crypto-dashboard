@@ -1,41 +1,57 @@
 import { useState , useEffect } from 'react';
 import Header from "./components/Header";
 import CryptoGrid from "./components/CryptoGrid";
+import useCryptoPrices from "./hooks/useCryptoPrices";
 
 function App() {
 
-  const [cryptos, setCryptos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const {cryptos, loading, error, fetchCryptos} = useCryptoPrices();
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("price");
 
   const filteredCryptos = cryptos.filter((coin) =>
     coin.name.toLowerCase().includes(search.toLowerCase())
-  );
-
-  function fetchCryptos() {
-    setLoading(true);
-    fetch(
-      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&sparkline=true"
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        setCryptos(data.slice(0, 12));
-        setLoading(false);
-      });
-  }
-
-  useEffect(() => {
-    fetchCryptos();
-  }, []);
+  )
+    .sort((a, b) => {
+      if (sortBy === "price") {
+        return b.current_price - a.current_price;
+      }
+      if (sortBy === "change") {
+        return b.price_change_percentage_24h - a.price_change_percentage_24h;
+      }
+      if (sortBy === "name") {
+        return a.name.localeCompare(b.name);
+      }
+    });
 
   if (loading) {
     return (<h2 style={{textAlign:"center", marginTop: "100px"}}>Loading crypto prices...</h2>)
   };
 
+  if (error) {
+    return (
+      <div style={{textAlign: "center", marginTop: "100px"}}>
+        <h2>{error}</h2>
+        <button onClick={fetchCryptos}>Retry</button>
+      </div>
+    )
+  }
+
   return (
     <div className="container">
 
       <Header />
+
+      <select
+        value={sortBy}
+        onChange={(e) => setSortBy(e.target.value)}
+        className="sort"
+      >
+        <option value="price">Sort by Price</option>
+        <option value="change">Sort by Change</option>
+        <option value="name">Sort by Name</option>
+      </select>
+
       <input 
         type="text"
         placeholder="Search crypto..."
