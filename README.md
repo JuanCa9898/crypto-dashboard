@@ -2,6 +2,11 @@
 
 A responsive dashboard built with React that displays real-time cryptocurrency data using the CoinGecko API.
 
+## Preview
+
+<img width="1911" height="872" alt="image" src="https://github.com/user-attachments/assets/34f33a71-89af-4c34-8352-81fb161edeaa" />
+
+
 ## Live Demo
 
 https://crypto-dashboard-psi-neon.vercel.app
