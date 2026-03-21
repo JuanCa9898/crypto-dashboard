@@ -10,16 +10,24 @@ https://crypto-dashboard-psi-neon.vercel.app
 
 - View real-time crypto prices
 - Search and filter cryptocurrencies
-- Sort by price, name, or change
-- Data visualization with charts
-- Loading and error handling
+- Sort by price, name, or percentages
+- Loading and error handling states
+- Refresh button to update data
 
 ## Technologies
 
 - React
 - JavaScript
 - CSS
+- Recharts
 - CoinGecko API
+
+## What I learned
+
+- Working with real-world APIs and handling asynchronous data
+- Managing state and side effects in react
+- Creating reusable components and custom hooks
+- Improving UI/UX with dynamic data visualization
 
 ## Author
 
